@@ -55,7 +55,11 @@
     if (lastFocus) lastFocus.focus();
   }
   document.querySelectorAll('[data-video]').forEach(function (b) {
-    b.addEventListener('click', function () { openVideo(b.getAttribute('data-video'), b.hasAttribute('data-short')); });
+    b.addEventListener('click', function () {
+      // per-language video (data-video-ko / -en / -ja), falling back to data-video
+      var id = b.getAttribute('data-video-' + root.getAttribute('data-lang')) || b.getAttribute('data-video');
+      openVideo(id, b.hasAttribute('data-short'));
+    });
   });
   modal.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', closeVideo); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeVideo(); });
