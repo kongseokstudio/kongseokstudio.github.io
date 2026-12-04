@@ -1,21 +1,31 @@
 (function () {
   var root = document.documentElement;
 
-  /* ----- language ----- */
-  function setLang(lang) {
+  /* ----- language -----
+     Priority: ?lang=en|ko|ja in the URL > last choice (localStorage) > browser language > English */
+  var LANGS = ['en', 'ko', 'ja'];
+  function setLang(lang, updateUrl) {
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
     });
     try { localStorage.setItem('ks-lang', lang); } catch (e) {}
+    if (updateUrl && window.history && history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    }
   }
+  var fromUrl = null;
+  try { fromUrl = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
   var saved = null;
   try { saved = localStorage.getItem('ks-lang'); } catch (e) {}
-  var browser = (navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
-  setLang(saved || browser);
+  var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+  var initial = [fromUrl, saved, nav].filter(function (l) { return LANGS.indexOf(l) !== -1; })[0] || 'en';
+  setLang(initial, false);
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
   });
 
   /* ----- header shadow ----- */

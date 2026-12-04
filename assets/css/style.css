@@ -38,8 +38,12 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
 p { margin: 0; }
 
 /* language toggle */
-html[data-lang="ko"] [lang="en"],
-html[data-lang="en"] [lang="ko"] { display: none !important; }
+html[data-lang="ko"] [lang="en"], html[data-lang="ko"] [lang="ja"],
+html[data-lang="en"] [lang="ko"], html[data-lang="en"] [lang="ja"],
+html[data-lang="ja"] [lang="ko"], html[data-lang="ja"] [lang="en"] { display: none !important; }
+/* Japanese has no spaces between words: allow normal line breaking and prefer Japanese fonts for kana */
+html[data-lang="ja"] body { word-break: normal; line-break: strict; }
+[lang="ja"] { font-family: "Pretendard Variable", Pretendard, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
 
 .container { width: min(1160px, 100% - 48px); margin-inline: auto; }
 
