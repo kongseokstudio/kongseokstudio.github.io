@@ -155,12 +155,22 @@ html[data-lang="ja"] body { word-break: normal; line-break: strict; }
 .shots-phone img {
   width: 34%; aspect-ratio: 9/16; object-fit: cover; object-position: top;
   border-radius: 20px; border: 5px solid var(--paper); box-shadow: var(--shadow); background: var(--paper);
-  transition: transform .25s;
+  position: relative; z-index: 1;
+  --rot: 0deg; --tx: 0px; --ty: 0px; --s: 1;
+  transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(var(--s));
+  /* rise/fall eases in gradually; z-index drops only after the image has settled back */
+  transition: transform .45s cubic-bezier(.22, .8, .24, 1), box-shadow .45s ease, filter .45s ease, z-index 0s linear .45s;
 }
-.shots-phone img:nth-child(1) { transform: rotate(-5deg) translateX(14px); }
-.shots-phone img:nth-child(2) { transform: translateY(-16px) scale(1.08); z-index: 2; }
-.shots-phone img:nth-child(3) { transform: rotate(5deg) translateX(-14px); }
-.shots-phone img:hover { z-index: 3; }
+.shots-phone img:nth-child(1) { --rot: -5deg; --tx: 14px; }
+.shots-phone img:nth-child(2) { --ty: -16px; --s: 1.08; z-index: 2; }
+.shots-phone img:nth-child(3) { --rot: 5deg; --tx: -14px; }
+.shots-phone img:hover {
+  z-index: 3;
+  transform: translate(var(--tx), calc(var(--ty) - 22px)) rotate(0deg) scale(calc(var(--s) * 1.06));
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .35);
+  transition-delay: 0s;
+}
+.shots-phone:hover img:not(:hover) { filter: brightness(.82) saturate(.9); }
 
 .shots-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .shots-wide img { border-radius: 18px; box-shadow: var(--shadow); border: 5px solid var(--paper); background: var(--paper); width: 100%; }
@@ -238,6 +248,8 @@ html[data-lang="ja"] body { word-break: normal; line-break: strict; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-card { animation: none; }
+  .shots-phone img { transition: filter .2s ease, z-index 0s; }
+  .shots-phone img:hover { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(var(--s)); }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
