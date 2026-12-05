@@ -28,6 +28,39 @@
     b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
   });
 
+  /* ----- theme (light / dark) -----
+     Initial value is set by the inline script in <head>; saved choice > system preference */
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#1A1613' : '#FFF8EE');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
+      themeBtn.title = t === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+  }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-anim');
+      applyTheme(next);
+      try { localStorage.setItem('ks-theme', next); } catch (e) {}
+      setTimeout(function () { root.classList.remove('theme-anim'); }, 350);
+    });
+  }
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('ks-theme'); } catch (err) {}
+      if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
+
   /* ----- header shadow ----- */
   var header = document.querySelector('.site-header');
   function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
