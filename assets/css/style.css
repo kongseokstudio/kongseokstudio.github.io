@@ -14,6 +14,8 @@
   --nyang-bg: #FBEBD6;
   --brick: #C8553D;       /* brick red */
   --brick-bg: #F9E3DA;
+  --cube: #4A63C9;        /* cube blue */
+  --cube-bg: #E6EBFA;
   --radius: 22px;
   --shadow: 0 18px 40px -18px rgba(60, 40, 20, .35);
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
@@ -44,6 +46,8 @@ html[data-theme="dark"] {
   --nyang-bg: #2C2218;
   --brick: #E58069;
   --brick-bg: #2E1E19;
+  --cube: #8EA2EE;
+  --cube-bg: #1C2033;
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, .7);
   --header-bg: rgba(26, 22, 19, .86);
   --hero-glow: rgba(232, 131, 58, .18);
@@ -76,7 +80,7 @@ p { margin: 0; }
 /* language toggle */
 html[data-lang="ko"] [lang="en"], html[data-lang="ko"] [lang="ja"],
 html[data-lang="en"] [lang="ko"], html[data-lang="en"] [lang="ja"],
-html[data-lang="ja"] [lang="ko"], html[data-lang="ja"] [lang="en"] { display: none !important; }
+html[data-lang="ja"] [lang="ko"], html[data-lang="ja"] [lang="en"]:not([data-ja-fallback]) { display: none !important; }
 /* Japanese has no spaces between words: allow normal line breaking and prefer Japanese fonts for kana */
 html[data-lang="ja"] body { word-break: normal; line-break: strict; }
 [lang="ja"] { font-family: "Pretendard Variable", Pretendard, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
@@ -188,6 +192,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .game--sudoku { --game-color: var(--sudoku); --game-bg: var(--sudoku-bg); }
 .game--nyang { --game-color: var(--nyang); --game-bg: var(--nyang-bg); }
 .game--brick { --game-color: var(--brick); --game-bg: var(--brick-bg); }
+.game--cube { --game-color: var(--cube); --game-bg: var(--cube-bg); }
 .game-inner {
   display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center;
   background: var(--game-bg); border-radius: 36px; padding: 56px;
