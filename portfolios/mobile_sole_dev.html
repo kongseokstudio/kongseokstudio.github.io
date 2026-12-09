@@ -137,48 +137,46 @@
       word-break: keep-all;
     }
 
-    /* 버튼 그룹 */
-    .btn-group {
+    /* 테스트 빌드 설치 단계 */
+    .steps {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 10px;
       margin-bottom: 16px;
     }
 
-    .btn {
+    .steps li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      word-break: keep-all;
+    }
+
+    .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      opacity: 0.92;
-    }
-
-    .btn-primary {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
       background: var(--accent);
       color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .inline-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
     }
 
-    .btn-secondary {
-      background: #1e232a;
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
+    .inline-link:hover {
+      text-decoration: underline;
     }
 
     /* 테스터 안내 박스 */
@@ -193,61 +191,74 @@
       word-break: keep-all;
     }
 
-    /* 영상(왼쪽) + 테스트 단계 안내(오른쪽) 2열 레이아웃 */
-    .play-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .play-info .btn-group {
-      flex-direction: column;
-    }
-
-    .play-info .btn {
-      width: 100%;
-    }
-
-    .play-info .guide-note {
+    .guide-note:last-child {
       margin-bottom: 0;
     }
 
-    /* 9:16 세로 유튜브 영상 컨테이너 */
-    .video-wrap {
+    /* 작품별 플레이 영상 */
+    .work-video {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 16;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       border-radius: 10px;
       background: #0f172a;
       border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
 
-    .video-wrap iframe {
+    /* 9:16 세로 영상 */
+    .work-video.portrait {
+      aspect-ratio: 9 / 16;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* 동영상(왼쪽) + 설명(오른쪽) 한 화면 배치 */
+    .work-split {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .work-split .work-video {
+      margin-bottom: 0;
+    }
+
+    .work-split-info {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .work-split-info .work-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    .work-split-info .work-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 13px 15px;
+    }
+
+    .meta-row strong {
+      display: block;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    .work-video iframe {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       border: 0;
-    }
-
-    .video-caption {
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--sub);
-      word-break: keep-all;
-    }
-
-    .video-caption a {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .video-caption a:hover {
-      text-decoration: underline;
     }
 
     /* 작품별 제작 범위 & 도구 리스트 */
@@ -460,17 +471,15 @@
       .card {
         padding: 18px;
       }
-      .btn, .game-link {
-        width: 100%;
-        justify-content: center;
-      }
-      .play-layout {
+      .work-split {
         grid-template-columns: 1fr;
       }
-      .play-video {
+      .work-split .work-video {
+        max-width: 260px;
+      }
+      .game-link {
         width: 100%;
-        max-width: 320px;
-        margin: 0 auto;
+        justify-content: center;
       }
     }
   </style>
@@ -490,58 +499,35 @@
         </button>
       </div>
       <div id="downloadStatus" class="download-status" role="status" aria-live="polite"></div>
-      <h1>AI와 함께 혼자서 만든 모바일 게임 3종</h1>
+      <h1>AI를 활용해 1인 개발한 모바일 게임</h1>
       <p class="subtitle">기획 · 아트 · 사운드 · Unity 개발 · 스토어 빌드까지 혼자 완성했고, 지금 바로 설치해 플레이하실 수 있습니다</p>
     </header>
 
-    <!-- 카드 1 (강조): 필수 01 · 실제 플레이 가능한 1인 제작 게임 (빌드 & 영상) -->
+    <!-- 카드 1 (강조): 1 · 실제 플레이 가능한 1인 제작 게임 -->
     <section class="card highlight" aria-labelledby="playable-heading">
-      <div class="section-label">필수 01 · 실제 플레이 가능한 1인 제작 게임 (빌드 &amp; 영상)</div>
-      <h2 id="playable-heading">냥블록스 플레이 영상 &amp; Google Play 테스트 빌드 설치</h2>
+      <div class="section-label">1 · 실제 플레이 가능한 1인 제작 게임</div>
+      <h2 id="playable-heading">Google 테스터 그룹 가입 및 테스트 빌드 설치</h2>
 
-      <div class="play-layout">
-        <!-- 왼쪽: 9:16 세로 플레이 영상 -->
-        <div class="play-video">
-          <div class="video-wrap">
-            <iframe
-              src="https://www.youtube.com/embed/jkOZiSrn3co"
-              title="냥블록스 플레이 영상"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <p class="video-caption">
-            ※ 다른 게임의 플레이 영상은 <a href="https://kongseokstudio.github.io/?lang=ko#games" target="_blank" rel="noopener">KongSeok Studio 공식 홈페이지</a>에서 확인하실 수 있습니다.
-          </p>
-        </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <a class="game-link" href="https://groups.google.com/g/kongseokstudio/about" target="_blank" rel="noopener">Google 테스터 그룹 가입하기 →</a>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>아래 <a class="inline-link" href="#works-heading">작품별 Google Play 링크</a>에서 설치해 주세요.</span>
+        </li>
+      </ol>
 
-        <!-- 오른쪽: 테스트 빌드 설치 단계 -->
-        <div class="play-info">
-          <div class="btn-group">
-            <a class="btn btn-primary" href="https://groups.google.com/g/kongseokstudio/about" target="_blank" rel="noopener">
-              1단계: Google 테스터 그룹 가입하기
-            </a>
-            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.kongseokstudio.nyangblox" target="_blank" rel="noopener">
-              2단계: Google Play에서 냥블록스 설치
-            </a>
-            <a class="btn btn-outline" href="https://kongseokstudio.github.io/?lang=ko#games" target="_blank" rel="noopener">
-              KongSeok Studio 전체 게임 보기
-            </a>
-          </div>
-
-          <div class="guide-note">
-            <strong>테스트 빌드 설치 안내</strong><br />
-            냥블록스는 현재 정식 출시 전 테스트 단계입니다. 1단계에서 <strong>테스터 그룹에 가입한 계정과 같은 Google 계정</strong>으로 Google Play에 로그인하시면 설치해 플레이하실 수 있습니다.<br /><br />
-            가입 후 테스터 권한이 반영되기까지 <strong>수 분에서 몇 시간</strong>이 걸릴 수 있습니다. 설치 페이지가 열리지 않거나 &quot;앱을 찾을 수 없음&quot;으로 표시되면 잠시 후 다시 시도해 주세요.
-          </div>
-        </div>
+      <div class="guide-note">
+        테스터 그룹에 가입한 계정과 <strong>같은 Google 계정</strong>으로 Google Play에 로그인해야 설치할 수 있습니다. 권한이 반영되기까지 <strong>수 분에서 몇 시간</strong>이 걸릴 수 있으니, &quot;앱을 찾을 수 없음&quot;이 표시되면 잠시 후 다시 시도해 주세요.
       </div>
     </section>
 
-    <!-- 카드 2: 필수 02 · 작품별 제작 범위 & 사용한 도구 (AI 도구 포함) -->
+    <!-- 카드 2: 2 · 작품별 제작 범위 & 사용한 도구 (AI 도구 포함) -->
     <section class="card" aria-labelledby="works-heading">
-      <div class="section-label">필수 02 · 작품별 제작 범위 &amp; 사용한 도구 (AI 도구 포함)</div>
-      <h2 id="works-heading">약 2주간 AI와 함께 1인 제작한 모바일 타이틀 3종 상세</h2>
+      <div class="section-label">2 · 작품별 제작 범위 &amp; 사용한 도구 (AI 도구 포함)</div>
+      <h2 id="works-heading">AI를 활용해 1인 제작한 모바일 타이틀 상세</h2>
 
       <div class="work-list">
         <!-- 1. 냥블록스 -->
@@ -549,22 +535,51 @@
           <div class="work-header">
             <div class="work-title-group">
               <span class="work-tag">캐주얼 블록 퍼즐</span>
-              <h3>냥블록스 (NyangBlox)</h3>
+              <h3>냥블록스 - 고양이 퍼즐 월드 (NyangBlox)</h3>
             </div>
             <a class="game-link" href="https://play.google.com/store/apps/details?id=com.kongseokstudio.nyangblox" target="_blank" rel="noopener">
               Google Play 링크 →
             </a>
           </div>
-          <p class="work-desc">
-            가족의 두 고양이에서 영감을 얻은 퍼즐 게임입니다. 사진을 업로드해 고양이를 꾸미는 기능을 구현했으며, 과도한 광고·결제 유도를 줄이고 플레이 본연의 재미에 집중했습니다.
-          </p>
-          <div class="work-meta">
-            <strong>담당:</strong> 100% 1인 개발(기획·아트·사운드·프로그래밍·빌드) &nbsp;|&nbsp;
-            <strong>사용 도구:</strong> Unity, C#, AI 이미지·스프라이트 생성 툴, AI 음원 생성 툴(테마곡 &apos;냥냥송&apos; 제작), AI 코드 어시스턴트
+          <div class="work-split">
+            <div class="work-video portrait">
+              <iframe src="https://www.youtube.com/embed/jkOZiSrn3co" title="냥블록스 플레이 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="work-split-info">
+              <p class="work-desc">
+                가족의 두 고양이에서 영감을 얻은 퍼즐 게임입니다. 사진을 업로드해 고양이를 꾸미는 기능을 구현했으며, 과도한 광고·결제 유도를 줄이고 플레이 본연의 재미에 집중했습니다.
+              </p>
+              <div class="work-meta">
+                <div class="meta-row"><strong>담당</strong>100% 1인 개발(기획·아트·사운드·프로그래밍·빌드)</div>
+                <div class="meta-row"><strong>사용 도구</strong>Unity, C#, AI 이미지·스프라이트 생성 툴, AI 음원 생성 툴(테마곡 &apos;냥냥송&apos; 제작), AI 코드 어시스턴트</div>
+              </div>
+            </div>
           </div>
         </article>
 
-        <!-- 2. 벽돌 디펜스 -->
+        <!-- 2. 스도쿠 -->
+        <article class="work-item">
+          <div class="work-header">
+            <div class="work-title-group">
+              <span class="work-tag">데일리 숫자 퍼즐</span>
+              <h3>스도쿠 - 매일 즐기는 숫자 퍼즐 (Sudoku)</h3>
+            </div>
+            <a class="game-link" href="https://play.google.com/store/apps/details?id=com.KongSeokStudio.Sudoku" target="_blank" rel="noopener">
+              Google Play 링크 →
+            </a>
+          </div>
+          <p class="work-desc">
+            매일 새로운 도전 과제와 직관적 UX를 제공하는 모바일 퍼즐입니다. 한 손 조작 편의성과 깔끔한 시각 피드백을 중심으로 구성했습니다.
+          </p>
+          <div class="work-video">
+            <iframe src="https://www.youtube.com/embed/GTO2PKOFqN8" title="스도쿠 플레이 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="work-meta">
+            <strong>담당:</strong> 100% 1인 개발 &nbsp;|&nbsp;
+            <strong>사용 도구:</strong> Unity, C#, AI 퍼즐 로직 검증 및 UI 디자인
+          </div>
+        </article>
+        <!-- 3. 벽돌 디펜스 -->
         <article class="work-item">
           <div class="work-header">
             <div class="work-title-group">
@@ -578,54 +593,60 @@
           <p class="work-desc">
             몰려오는 블록 웨이브를 격파하고 성장 요소를 조합하는 디펜스 게임입니다. 스테이지 템포와 업그레이드 선택지의 손맛을 빠르게 검증할 수 있도록 설계했습니다.
           </p>
+          <div class="work-video">
+            <iframe src="https://www.youtube.com/embed/yJSJwJpHdNQ" title="벽돌 디펜스 플레이 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <div class="work-meta">
             <strong>담당:</strong> 100% 1인 개발 &nbsp;|&nbsp;
             <strong>사용 도구:</strong> Unity, C#, AI 아트·UI 에셋 제작 및 밸런스 시뮬레이션
           </div>
         </article>
 
-        <!-- 3. 스도쿠 -->
+        <!-- 4. 큐브 버디 -->
         <article class="work-item">
           <div class="work-header">
             <div class="work-title-group">
-              <span class="work-tag">데일리 숫자 퍼즐</span>
-              <h3>스도쿠 (Sudoku)</h3>
+              <span class="work-tag">3D 큐브 퍼즐 · 온라인 멀티플레이</span>
+              <h3>큐브 버디 - 함께 푸는 큐브 (Cube Buddies)</h3>
             </div>
-            <a class="game-link" href="https://play.google.com/store/apps/details?id=com.KongSeokStudio.Sudoku" target="_blank" rel="noopener">
+            <a class="game-link" href="https://play.google.com/store/apps/details?id=com.kongseokstudio.cubebuddies" target="_blank" rel="noopener">
               Google Play 링크 →
             </a>
           </div>
           <p class="work-desc">
-            매일 새로운 도전 과제와 직관적 UX를 제공하는 모바일 퍼즐입니다. 한 손 조작 편의성과 깔끔한 시각 피드백을 중심으로 구성했습니다.
+            3×3 큐브를 3D로 돌리며 푸는 퍼즐 게임입니다. 안내 큐브가 다음 수를 보여 주는 8단계 튜토리얼로 처음 접하는 사람도 단계별로 따라 풀 수 있게 했고, 방을 만들어 친구와 각자의 큐브를 함께 돌리며 시점·채팅을 공유하는 온라인 멀티플레이를 구현했습니다.
           </p>
+          <div class="work-video">
+            <iframe src="https://www.youtube.com/embed/O6-RwuR1fO0" title="큐브 버디 플레이 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <div class="work-meta">
             <strong>담당:</strong> 100% 1인 개발 &nbsp;|&nbsp;
-            <strong>사용 도구:</strong> Unity, C#, AI 퍼즐 로직 검증 및 UI 디자인
+            <strong>사용 도구:</strong> Unity, C#, Epic Online Services(EOS) 멀티플레이, AI 코드 어시스턴트(Luau 로직 C# 이식), AI UI·스프라이트 에셋 생성
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 카드 3: 필수 03 · AI로 시도해 본 것과 그 결과 -->
+    <!-- 카드 3: 3 · AI로 시도해 본 것과 그 결과 -->
     <section class="card" aria-labelledby="ai-exp-heading">
-      <div class="section-label">필수 03 · AI로 시도해 본 것과 그 결과</div>
+      <div class="section-label">3 · AI로 시도해 본 것과 그 결과</div>
       <h2 id="ai-exp-heading">1인 제작 파이프라인에 AI를 결합한 실험과 성과</h2>
 
       <div class="ai-grid">
         <div class="ai-card">
-          <span class="ai-num">실험 01 · 제작 파이프라인 단축</span>
-          <h3>약 2주 만에 3개 타이틀 플레이 빌드 완성</h3>
-          <p>AI 코드·에셋 협업을 통해 기획부터 핵심 루프, 성장 시스템, UI, 스토어 테스트 빌드까지 약 2주 만에 3종 모두 실제 플레이 가능한 수준으로 완성했습니다.</p>
+          <span class="ai-num">실험 1 · 제작 파이프라인 단축</span>
+          <h3>여러 타이틀의 플레이 빌드를 빠르게 완성</h3>
+          <p>AI 코드·에셋 협업을 통해 기획부터 핵심 루프, 성장 시스템, UI, 스토어 테스트 빌드까지 짧은 기간에 모든 타이틀을 실제 플레이 가능한 수준으로 완성했습니다.</p>
         </div>
 
         <div class="ai-card">
-          <span class="ai-num">실험 02 · 아트·사운드 1인 제작</span>
+          <span class="ai-num">실험 2 · 아트·사운드 1인 제작</span>
           <h3>고양이 스프라이트 및 테마곡 &apos;냥냥송&apos; 구현</h3>
           <p>전문 아트·사운드 리소스 없이도 고양이 캐릭터 스프라이트와 전용 테마곡 &apos;냥냥송&apos;을 AI 툴로 직접 제작해 게임 고유 분위기와 시청각적 완성도를 확보했습니다.</p>
         </div>
 
         <div class="ai-card">
-          <span class="ai-num">실험 03 · 플레이 재미 중심 설계</span>
+          <span class="ai-num">실험 3 · 플레이 재미 중심 설계</span>
           <h3>과금·광고보다 핵심 재미와 재방문 동기 우선</h3>
           <p>과도한 과금·광고 유도 대신, 플레이어가 직접 사진을 넣어 꾸미고 웨이브·퍼즐을 풀어 나가는 본연의 재미와 다시 찾고 싶은 동기를 만드는 데 우선순위를 두었습니다.</p>
         </div>
