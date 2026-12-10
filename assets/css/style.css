@@ -140,6 +140,10 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .btn-lg { font-size: 18px; padding: 16px 32px; }
 .btn-video { background: var(--paper); color: var(--ink); border-color: var(--line); padding: 11px 20px 11px 14px; }
 .btn-video svg { width: 26px; height: 26px; padding: 5px; border-radius: 50%; fill: #fff; background: var(--game-color, var(--accent)); }
+.game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.store-badge { display: inline-flex; transition: transform .15s; }
+.store-badge:hover { transform: translateY(-2px); }
+.store-badge img { display: block; height: 48px; width: auto; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; padding-top: 56px; }
